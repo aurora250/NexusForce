@@ -378,6 +378,7 @@ namespace {
         vector<byte_vector> extra_udp_datagrams;
         size_t hold_udp_responses_until{0};
         milliseconds udp_response_pacing{0};
+        milliseconds idle_sleep{2};
         vector<pair<byte_vector, ip_address>> held_udp_responses;
         int tcp_declared_length{-1};
 
@@ -524,7 +525,9 @@ namespace {
                     }
                 }
                 if (!activity) {
-                    this_thread::sleep_for(milliseconds(2));
+                    if (idle_sleep.count() > 0) {
+                        this_thread::sleep_for(idle_sleep);
+                    }
                 }
             }
         }
@@ -6447,7 +6450,7 @@ TEST(DnsDohResolver, AsyncHttp1AbruptCloseWithOverlongContentLengthReturnsParseE
     }
 }
 
-TEST(DnsStubResolver, BatchQueryWithManyPendingIdsSucceeds) {
+TEST(DnsStubResolver, AsyncQueriesWithManyPendingIdsSucceed) {
     resolver_stub_server server;
     server.on_udp = [](const byte_vector& query) {
         byte_vector response = stub_response_header(query, 0x8180, 1);
@@ -6456,7 +6459,8 @@ TEST(DnsStubResolver, BatchQueryWithManyPendingIdsSucceeds) {
         return response;
     };
     server.hold_udp_responses_until = 512;
-    server.udp_response_pacing = milliseconds(0);
+    server.udp_response_pacing = milliseconds(2);
+    server.idle_sleep = milliseconds(0);
     ASSERT_TRUE(server.start());
     reactor ctx;
     auto cfg = stub_config(server.port, milliseconds(6000));
@@ -6467,20 +6471,49 @@ TEST(DnsStubResolver, BatchQueryWithManyPendingIdsSucceeds) {
     cfg.use_hosts = false;
     dns_resolver resolver(cfg, ctx);
     resolver.set_max_udp_retries(0);
-    vector<string> domains;
-    domains.reserve(512);
-    for (int index = 0; index < 512; ++index) {
-        domains.push_back("q" + to_string(index));
-    }
+    constexpr size_t total = 512;
+    constexpr size_t wave_size = 16;
+    vector<shared_ptr<::test::coroutine_state<dns_query_result>>> states;
+    states.reserve(total);
     const auto start = steady_clock::now();
-    const auto results = resolver.batch_query(domains, dns_record::A);
-    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
-    ASSERT_EQ(results.size(), domains.size());
-    for (const auto& result: results) {
-        EXPECT_TRUE(result.is_success());
-        if (result.is_success() && !result.answers.empty()) {
-            EXPECT_EQ(result.answers[0].data, "192.0.2.153");
+    for (size_t base = 0; base < total; base += wave_size) {
+        const size_t count = (total - base) < wave_size ? (total - base) : wave_size;
+        for (size_t index = 0; index < count; ++index) {
+            auto state = make_shared<::test::coroutine_state<dns_query_result>>();
+            states.push_back(state);
+            detach(spawn(any_executor(ctx.get_executor()),
+                         ::test::coroutine_body<dns_query_result>(
+                                 resolver.async_query("q" + to_string(base + index), dns_record::A), state)));
         }
+        const auto wave_deadline = steady_clock::now() + seconds(3);
+        while (server.udp_requests.load() < static_cast<int>(base + count) && steady_clock::now() < wave_deadline) {
+            ctx.run_one(10);
+        }
+        ASSERT_EQ(server.udp_requests.load(), static_cast<int>(base + count));
+    }
+    const auto deadline = steady_clock::now() + seconds(10);
+    bool all_done = false;
+    while (steady_clock::now() < deadline) {
+        all_done = true;
+        for (const auto& state: states) {
+            if (!state->done) {
+                all_done = false;
+                break;
+            }
+        }
+        if (all_done) {
+            break;
+        }
+        ctx.run_one(20);
+    }
+    ASSERT_TRUE(all_done);
+    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
+    for (const auto& state: states) {
+        ASSERT_TRUE(state->outcome.has_value());
+        const auto& outcome = *state->outcome;
+        ASSERT_TRUE(outcome);
+        ASSERT_EQ(outcome->answers.size(), 1u);
+        EXPECT_EQ(outcome->answers[0].data, "192.0.2.153");
     }
     EXPECT_EQ(server.udp_requests.load(), 512);
     EXPECT_LT(elapsed.count(), running_on_valgrind() ? 20000 : 5000);

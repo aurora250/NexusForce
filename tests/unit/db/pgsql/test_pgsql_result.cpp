@@ -1,8 +1,8 @@
 #include <NeForce/db/pgsql/pgsql_connect.hpp>
 #include <NeForce/db/pgsql/pgsql_result.hpp>
 #include <gtest/gtest.h>
-#include <libpq-fe.h>
 #ifdef NEFORCE_SUPPORT_POSTGRESQL
+#    include <libpq-fe.h>
 using namespace neforce;
 
 namespace {

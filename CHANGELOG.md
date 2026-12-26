@@ -657,6 +657,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 MSVC ARM64 标量回退路径的单精度浮点比较因 lane 读取被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
 - 修复 DNS 消息与响应解析器解码 RDATA 域名时未限制在 RDATA 边界内的问题，SVCB/HTTPS 目标名、SIG/RRSIG 签名名以及 CNAME/NS/PTR/MX/SRV/NAPTR 等名称缺少终止符且报文后续字节为 `0x00` 时会越界读取，Debug 触发断言、Release 可能段错误，现统一在未压缩路径拒绝越过 RDATA 边界的名称。
 - 修复 `dns_resolver` 解析 CAA 记录空值时对 RDATA 末尾元素取地址导致 Debug 触发 vector 越界断言的问题，改为基于 RDATA 数据指针构造空值。
 - 修复 `dns_resolver` 的 DoH HTTP/1 `Content-Length` 处理，非法数值不再泄漏 `typecast_exception`，`0` 按合法长度处理，声明长度超过实际可用字节时按不完整响应返回解析错误，异步读取在对端提前关闭时按响应结束处理并由响应解析统一判定。
@@ -671,7 +672,6 @@
 - 修复 TLS 1.3 会话恢复的 `resumption_master_secret` 未覆盖完整握手 transcript 导致与 OpenSSL/BoringSSL 互操作失败的 PSK binder 问题。
 - 修复 TLS 1.3 CertificateRequest 拒绝 OpenSSL 的 `compress_certificate` 扩展、以及服务端发送非空握手证书请求上下文导致 BoringSSL 解码失败的问题。
 - 修复 TLS 1.2/1.3 服务端在 ALPN 列表合法但无交集时未发送 `no_application_protocol` 告警的问题，并修复 TLS 1.3 服务端恢复会话时 `session_reused` 未同步的问题。
-- 修复 MSVC ARM64 上标量单精度浮点比较读取 lane 时被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
 - 修复 `datetime::to_RFC1123` 未将带时区时间转换为 UTC 的问题，保证西时区下的 HTTP 日期校验结果正确。
 - 修复 `stacktrace::current` 依赖构造调用帧数、在 ARM64 尾调用优化下漏掉直接调用者帧的问题，改为在 `current` 内直接捕获堆栈。
 - 修复 FreeBSD CI 测试未复制 `tests/resource` 导致用例缺少证书与向量数据的问题。

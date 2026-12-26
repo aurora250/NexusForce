@@ -1,8 +1,8 @@
 #include <NeForce/db/pgsql/pgsql_connect.hpp>
 #include <NeForce/db/pgsql/pgsql_prepared_statement.hpp>
 #include <gtest/gtest.h>
-#include <libpq-fe.h>
 #ifdef NEFORCE_SUPPORT_POSTGRESQL
+#    include <libpq-fe.h>
 using namespace neforce;
 
 class PgsqlConnectTest : public ::testing::Test {

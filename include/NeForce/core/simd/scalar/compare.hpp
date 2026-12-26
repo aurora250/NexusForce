@@ -10,6 +10,36 @@ NEFORCE_BEGIN_SCALAR__
  * @{
  */
 
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && !defined(NEFORCE_SIMD_NEON)
+/// @cond
+NEFORCE_BEGIN_INNER__
+
+NEFORCE_NOINLINE inline void copy_compare_bytes(void* const dst, const void* const src, const size_t size) noexcept {
+    auto* d = static_cast<byte_t*>(dst);
+    const auto* s = static_cast<const byte_t*>(src);
+    for (size_t i = 0; i < size; ++i) {
+        d[i] = s[i];
+    }
+}
+
+template <typename Compare>
+NEFORCE_NOINLINE void compare_f32_impl(vec128f_t& result, const vec128f_t& a, const vec128f_t& b,
+                                       Compare compare) noexcept {
+    alignas(16) float lhs[4];
+    alignas(16) float rhs[4];
+    alignas(16) uint32_t masks[4];
+    copy_compare_bytes(lhs, lane_bytes(a), sizeof(lhs));
+    copy_compare_bytes(rhs, lane_bytes(b), sizeof(rhs));
+    for (int i = 0; i < 4; ++i) {
+        masks[i] = compare(lhs[i], rhs[i]) ? 0xFFFFFFFFU : 0U;
+    }
+    copy_compare_bytes(lane_bytes(result), masks, sizeof(masks));
+}
+
+NEFORCE_END_INNER__
+/// @endcond
+#endif
+
 /**
  * @brief 16 路 8-bit 相等比较
  * @param a 左操作数（16×i8）
@@ -132,6 +162,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t cmpgt_i64(vec128_t a, vec128_t b) noexcept
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpeq_f32(vec128f_t a, vec128f_t b) noexcept {
 #if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
     return vreinterpretq_f32_u32(vceqq_f32(a, b));
+#elif defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    vec128f_t result;
+    inner::compare_f32_impl(result, a, b, [](const float lhs, const float rhs) { return lhs == rhs; });
+    return result;
 #else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
@@ -150,6 +184,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpeq_f32(vec128f_t a, vec128f_t b) noexc
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpgt_f32(vec128f_t a, vec128f_t b) noexcept {
 #if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
     return vreinterpretq_f32_u32(vcgtq_f32(a, b));
+#elif defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    vec128f_t result;
+    inner::compare_f32_impl(result, a, b, [](const float lhs, const float rhs) { return lhs > rhs; });
+    return result;
 #else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
@@ -168,6 +206,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpgt_f32(vec128f_t a, vec128f_t b) noexc
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpge_f32(vec128f_t a, vec128f_t b) noexcept {
 #if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
     return vreinterpretq_f32_u32(vcgeq_f32(a, b));
+#elif defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    vec128f_t result;
+    inner::compare_f32_impl(result, a, b, [](const float lhs, const float rhs) { return lhs >= rhs; });
+    return result;
 #else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
@@ -186,6 +228,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmpge_f32(vec128f_t a, vec128f_t b) noexc
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmplt_f32(vec128f_t a, vec128f_t b) noexcept {
 #if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
     return vreinterpretq_f32_u32(vcltq_f32(a, b));
+#elif defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    vec128f_t result;
+    inner::compare_f32_impl(result, a, b, [](const float lhs, const float rhs) { return lhs < rhs; });
+    return result;
 #else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {
@@ -204,6 +250,10 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmplt_f32(vec128f_t a, vec128f_t b) noexc
 NEFORCE_ALWAYS_INLINE_INLINE vec128f_t cmple_f32(vec128f_t a, vec128f_t b) noexcept {
 #if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && defined(NEFORCE_SIMD_NEON)
     return vreinterpretq_f32_u32(vcleq_f32(a, b));
+#elif defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    vec128f_t result;
+    inner::compare_f32_impl(result, a, b, [](const float lhs, const float rhs) { return lhs <= rhs; });
+    return result;
 #else
     vec128f_t result;
     for (int i = 0; i < 4; ++i) {

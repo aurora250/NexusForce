@@ -183,7 +183,9 @@ namespace {
                 pending.erase(0, head_end + 4);
             }
 #ifndef NEFORCE_PLATFORM_WINDOWS
-            socket.reset_close();
+            if (reset_after_response_) {
+                socket.reset_close();
+            }
 #endif
             try {
                 socket.close();

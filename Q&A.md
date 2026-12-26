@@ -85,7 +85,7 @@ folly 是 Meta（Facebook）开源的 C++ 组件库，在性能追求上有相�
 | 并发       | FUTEX、Hazard Ptr、Lock-Free Queue、Virtual Thread  | Hazard Ptr、原子数据结构、协程（via wangle） |
 | HTTP       | **内置完整 HTTP/1.1 + HTTP/2 + WebSocket**          | Proxygen（独立项目，较重）                   |
 | 反射/ORM   | 完整                                                | 无                                           |
-| 跨平台     | Windows / Linux / FreeBSD（64 位）                  | 以 Linux 为主（部分功能不支持 Windows）      |
+| 跨平台     | Windows / Linux / FreeBSD / MacOS                  | 以 Linux 为主（部分功能不支持 Windows）      |
 
 **选择 NexusForce 的场景**：需要 Windows 支持、或需要完整的 HTTP/ORM/反射栈。
 
@@ -200,18 +200,16 @@ NexusForce 提供多层次的并发支持：
 
 1. **线程池**（`thread_pool`）：基于任务窃取（work stealing）的多策略线程池，适合 CPU 密集型并行任务。
 
-2. **事件循环**（`io_context`）：跨平台事件循环（Linux epoll / FreeBSD poll / Windows IOCP）+ `heap_timer` 最小堆定时器，适合 IO 密集型场景（HTTP 服务器、WebSocket）。
+2. **事件循环**（`reactor`）：跨平台事件循环（Linux epoll / FreeBSD poll / Windows IOCP）+ `heap_timer` 最小堆定时器，适合 IO 密集型场景（HTTP 服务器、WebSocket）。
 
 3. **协程**（coroutine `generator` / `task`）：C++20 协程原语。
 
-4. **虚拟线程**（`virtual_thread`）：C# 风格的轻量级协程。
-
-5. **传统线程**：`thread`、`scope_thread`（携带停止令牌）、`lazy_thread`（手动开启）。
+4. **传统线程**：`thread`、`scope_thread`（携带停止令牌）、`lazy_thread`（手动开启）。
 
 选择建议：
 - CPU 密集型 → `thread_pool`
-- IO 密集型（网络服务） → `io_context`
-- 大量并发任务 → `virtual_thread` 或协程
+- IO 密集型 → `reactor`
+- 大量并发任务 → `task`
 - 简单并发 → `thread` / `async` / `future`
 
 ---
@@ -258,14 +256,6 @@ NexusForce 提供多层次的并发支持：
 - HPACK 静态表 61 项 + 按 SETTINGS 上限淘汰的动态表，字符串支持 Huffman 编解码；CONTINUATION 帧会挂起并合并回 HEADERS。
 - 连接级与流级双窗口流控：DATA 发送前扣窗口，WINDOW_UPDATE 归还；帧序与流状态由状态机校验。
 - 读写都挂在 `io_context`：读事件内批量解析帧，写回在事件内合并，小响应延迟 flush，单次写体 ≥16 KiB 或积压 ≥1 MiB 才强制写出。
-
----
-
-### Q: `virtual_thread` 的协程调度器与线程池是什么关系？
-
-- `virtual_thread_task<T>` 是 stackless 协程，挂起不占线程栈；调度器单例以 `lock_free_queue<coroutine_handle<>>` 作为就绪队列。
-- sleep 走 `heap_timer`，每轮最多批量转入 32 个到期协程；空闲 worker 停在 FUTEX 唤醒字上，`thread_local` 标记避免“自己唤醒自己”的惊群。
-- `get_result()` 用 mutex + condition_variable 把异步结果桥接给同步调用者；协程之间用 `co_await` 直接传递 continuation。
 
 ---
 
