@@ -504,19 +504,22 @@ TEST(DnsUpdate, UdpUpdateTimesOutWithoutResponse) {
 }
 
 TEST(DnsUpdate, UdpTruncatedResponseFallsBackToTcp) {
+    tcp_acceptor acceptor;
+    const auto listen = ip_address::parse("127.0.0.1", ports(0));
+    ASSERT_TRUE(listen);
+    acceptor.open(*listen, 4);
+    const auto tcp_endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(tcp_endpoint);
+
     udp_socket udp;
     udp.open();
-    const auto bind = ip_address::parse("127.0.0.1", ports(0));
+    udp.set_reuse_address(true);
+    const auto bind = ip_address::parse("127.0.0.1", tcp_endpoint->port());
     ASSERT_TRUE(bind);
     udp.bind(*bind);
     const auto udp_endpoint = udp.local_endpoint();
     ASSERT_TRUE(udp_endpoint);
     udp.set_receive_timeout(milliseconds(3000));
-
-    tcp_acceptor acceptor;
-    const auto listen = ip_address::parse("127.0.0.1", udp_endpoint->port());
-    ASSERT_TRUE(listen);
-    acceptor.open(*listen, 4);
 
     atomic<bool> used_tcp{false};
     thread worker([&]() {

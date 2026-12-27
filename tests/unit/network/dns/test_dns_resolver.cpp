@@ -402,6 +402,17 @@ namespace {
             }
         }
 
+        void pace_udp_response() {
+            if (stop.load()) {
+                return;
+            }
+            if (udp_response_pacing.count() > 0) {
+                this_thread::sleep_for(udp_response_pacing);
+            } else {
+                this_thread::yield();
+            }
+        }
+
         bool start(const bool with_tcp = false) {
             for (int attempt = 0; attempt < 20; ++attempt) {
                 unique_ptr<tcp_acceptor> candidate_tcp;
@@ -491,23 +502,17 @@ namespace {
                             if (!held_udp_responses.empty()) {
                                 for (const auto& held: held_udp_responses) {
                                     send_udp_datagram(held.first, held.second);
-                                    if (udp_response_pacing.count() > 0 && !stop.load()) {
-                                        this_thread::sleep_for(udp_response_pacing);
-                                    }
+                                    pace_udp_response();
                                 }
                                 held_udp_responses.clear();
                             }
                             if (!response.empty()) {
                                 send_udp_datagram(response, received.second);
-                                if (udp_response_pacing.count() > 0 && !stop.load()) {
-                                    this_thread::sleep_for(udp_response_pacing);
-                                }
+                                pace_udp_response();
                             }
                             for (const auto& extra: extra_udp_datagrams) {
                                 send_udp_datagram(extra, received.second);
-                                if (udp_response_pacing.count() > 0 && !stop.load()) {
-                                    this_thread::sleep_for(udp_response_pacing);
-                                }
+                                pace_udp_response();
                             }
                         }
                     }
@@ -6459,7 +6464,7 @@ TEST(DnsStubResolver, AsyncQueriesWithManyPendingIdsSucceed) {
         return response;
     };
     server.hold_udp_responses_until = 512;
-    server.udp_response_pacing = milliseconds(2);
+    server.udp_response_pacing = milliseconds(0);
     server.idle_sleep = milliseconds(0);
     ASSERT_TRUE(server.start());
     reactor ctx;

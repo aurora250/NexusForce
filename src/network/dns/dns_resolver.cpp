@@ -2322,6 +2322,8 @@ void dns_resolver::start_io() {
 
     shared_socket_.bind(ip_address::any());
     shared_socket_.set_nonblocking(true);
+    shared_socket_.set_receive_buffer_size(1 << 20);
+    shared_socket_.set_send_buffer_size(1 << 20);
 
     io_running_ = true;
     if (ctx_ == nullptr) {
@@ -2490,6 +2492,8 @@ void dns_resolver::rotate_socket() {
     }
     shared_socket_.bind(ip_address::any());
     shared_socket_.set_nonblocking(true);
+    shared_socket_.set_receive_buffer_size(1 << 20);
+    shared_socket_.set_send_buffer_size(1 << 20);
     register_shared_receive();
 
     socket_created_at_ = steady_clock::now();
