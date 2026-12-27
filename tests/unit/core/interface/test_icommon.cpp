@@ -40,6 +40,24 @@ namespace {
         constexpr bool less_than(const throwing_comparable& other) const { return value_ < other.value_; }
     };
 
+    struct exposed_comparable : icomparable<exposed_comparable> {
+        int value_;
+
+        explicit constexpr exposed_comparable(int value) noexcept :
+        value_(value) {}
+
+        constexpr bool equal_to(const exposed_comparable& other) const noexcept { return value_ == other.value_; }
+
+        constexpr bool less_than(const exposed_comparable& other) const noexcept { return value_ < other.value_; }
+
+        using icomparable<exposed_comparable>::operator==;
+        using icomparable<exposed_comparable>::operator!=;
+        using icomparable<exposed_comparable>::operator<;
+        using icomparable<exposed_comparable>::operator>;
+        using icomparable<exposed_comparable>::operator<=;
+        using icomparable<exposed_comparable>::operator>=;
+    };
+
     struct direct_hashable : ihashable<direct_hashable> {
         int value_;
 
@@ -116,4 +134,15 @@ TEST(ICommonTest, CrpComparisonNoexceptReflectsPotentiallyThrowingDerivedOperati
     EXPECT_TRUE(base < two);
     EXPECT_TRUE(two > one);
     EXPECT_TRUE(base <= two);
+}
+
+TEST(ICommonTest, ExplicitlyExposedBaseComparisonOperatorsRemainUnambiguous) {
+    const exposed_comparable one(1);
+    const exposed_comparable two(2);
+    EXPECT_TRUE(one == exposed_comparable(1));
+    EXPECT_FALSE(one != exposed_comparable(1));
+    EXPECT_TRUE(one < two);
+    EXPECT_FALSE(one > two);
+    EXPECT_TRUE(one <= two);
+    EXPECT_TRUE(two >= one);
 }

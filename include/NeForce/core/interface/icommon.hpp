@@ -162,32 +162,92 @@ public:
     }
 };
 
-template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T>, int> = 0>
+NEFORCE_BEGIN_INNER__
+/// @cond
+template <typename T, typename = void>
+struct has_equal_to_impl : false_type {};
+
+template <typename T>
+struct has_equal_to_impl<T, void_t<decltype(declval<const T&>().equal_to(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_less_than_impl : false_type {};
+
+template <typename T>
+struct has_less_than_impl<T, void_t<decltype(declval<const T&>().less_than(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_member_equal : false_type {};
+
+template <typename T>
+struct has_member_equal<T, void_t<enable_if_t<has_equal_to_impl<T>::value>,
+                                  decltype(declval<const T&>().operator==(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_member_not_equal : false_type {};
+
+template <typename T>
+struct has_member_not_equal<T, void_t<enable_if_t<has_equal_to_impl<T>::value>,
+                                      decltype(declval<const T&>().operator!=(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_member_less : false_type {};
+
+template <typename T>
+struct has_member_less<T, void_t<enable_if_t<has_less_than_impl<T>::value>,
+                                 decltype(declval<const T&>().operator<(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_member_greater : false_type {};
+
+template <typename T>
+struct has_member_greater<T, void_t<enable_if_t<has_less_than_impl<T>::value>,
+                                    decltype(declval<const T&>().operator>(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_member_less_equal : false_type {};
+
+template <typename T>
+struct has_member_less_equal<T, void_t<enable_if_t<has_less_than_impl<T>::value>,
+                                       decltype(declval<const T&>().operator<=(declval<const T&>()))>> : true_type {};
+
+template <typename T, typename = void>
+struct has_member_greater_equal : false_type {};
+
+template <typename T>
+struct has_member_greater_equal<T, void_t<enable_if_t<has_less_than_impl<T>::value>,
+                                          decltype(declval<const T&>().operator>=(declval<const T&>()))>> : true_type {
+};
+/// @endcond
+NEFORCE_END_INNER__
+
+template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T> && !inner::has_member_equal<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr bool operator==(const T& lhs, const T& rhs) {
     return lhs.equal_to(rhs);
 }
 
-template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T>, int> = 0>
+template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T> && !inner::has_member_not_equal<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr bool operator!=(const T& lhs, const T& rhs) {
     return !(lhs.equal_to(rhs));
 }
 
-template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T>, int> = 0>
+template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T> && !inner::has_member_less<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr bool operator<(const T& lhs, const T& rhs) {
     return lhs.less_than(rhs);
 }
 
-template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T>, int> = 0>
+template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T> && !inner::has_member_greater<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr bool operator>(const T& lhs, const T& rhs) {
     return rhs.less_than(lhs);
 }
 
-template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T>, int> = 0>
+template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T> && !inner::has_member_less_equal<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr bool operator<=(const T& lhs, const T& rhs) {
     return !(rhs.less_than(lhs));
 }
 
-template <typename T, enable_if_t<is_base_of_v<icomparable<T>, T>, int> = 0>
+template <typename T,
+          enable_if_t<is_base_of_v<icomparable<T>, T> && !inner::has_member_greater_equal<T>::value, int> = 0>
 NEFORCE_NODISCARD constexpr bool operator>=(const T& lhs, const T& rhs) {
     return !(lhs.less_than(rhs));
 }

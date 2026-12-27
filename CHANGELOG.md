@@ -657,6 +657,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 CRTP 比较接口在 Clang 下的重载歧义，派生类通过 `using` 显式暴露基类比较运算符时不再额外生成自由比较运算符，避免 `tuple` 等类型的 `==`、`!=`、`<` 等比较无法编译。
 - 修复 MSVC 下 `icomparable`、`ihashable`、`icollector`、`iarithmetic` 与 `ibinary` 的 CRTP 成员在推导条件 `noexcept` 时提前查找尚未完整的派生类、导致 `error_category`、日期时间及数值包装类型编译失败的问题；比较与运算语义以及派生类声明的 `noexcept` 契约保持不变。
 - 修复 MSVC ARM64 标量回退路径的单精度浮点比较因 lane 读取被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
 - 修复 MSVC ARM64 未定义 `__ARM_NEON` 导致 SIMD 指针测试落入标量结构体路径后 16 字节向量复制被错误折叠的问题。
