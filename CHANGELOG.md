@@ -657,6 +657,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 MSVC 下 `icomparable`、`ihashable`、`icollector`、`iarithmetic` 与 `ibinary` 的 CRTP 成员在推导条件 `noexcept` 时提前查找尚未完整的派生类、导致 `error_category`、日期时间及数值包装类型编译失败的问题；比较与运算语义以及派生类声明的 `noexcept` 契约保持不变。
 - 修复 MSVC ARM64 标量回退路径的单精度浮点比较因 lane 读取被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
 - 修复 DNS 消息与响应解析器解码 RDATA 域名时未限制在 RDATA 边界内的问题，SVCB/HTTPS 目标名、SIG/RRSIG 签名名以及 CNAME/NS/PTR/MX/SRV/NAPTR 等名称缺少终止符且报文后续字节为 `0x00` 时会越界读取，Debug 触发断言、Release 可能段错误，现统一在未压缩路径拒绝越过 RDATA 边界的名称。
 - 修复 `dns_resolver` 解析 CAA 记录空值时对 RDATA 末尾元素取地址导致 Debug 触发 vector 越界断言的问题，改为基于 RDATA 数据指针构造空值。
