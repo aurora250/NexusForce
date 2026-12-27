@@ -657,6 +657,8 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 MSVC 下 `icomparable`、`ihashable`、`icollector`、`iarithmetic` 与 `ibinary` 的 CRTP 成员在推导条件 `noexcept` 时提前查找尚未完整的派生类、导致 `error_category`、日期时间及数值包装类型编译失败的问题；比较与运算语义以及派生类声明的 `noexcept` 契约保持不变。
+- 修复 MSVC ARM64 标量回退路径的单精度浮点比较因 lane 读取被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
 - 修复 MSVC ARM64 未定义 `__ARM_NEON` 导致 SIMD 指针测试落入标量结构体路径后 16 字节向量复制被错误折叠的问题。
 - 修复 macOS 上 `byte_vector` 填充构造因 `uint64_t` 与多个整数重载产生歧义导致单元测试无法编译的问题。
 - 修复 FreeBSD GCC 原生构建中静态 libpq 未传播 OpenSSL 链接依赖、导致 NexusRsvp 等目标链接失败的问题。

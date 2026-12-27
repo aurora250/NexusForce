@@ -73,3 +73,42 @@ TEST(INumericTest, ModuloUnaryAndCompoundBitwiseOperations) {
     EXPECT_EQ(&bits.operator>>=(4), &bits_value);
     EXPECT_EQ(bits_value.value(), 0xF0u);
 }
+
+TEST(INumericTest, CrpOperatorsPreserveDerivedNoexceptContracts) {
+    const integer64 left(6);
+    const integer64 right(3);
+    const iarithmetic<integer64>& arithmetic = left;
+    static_assert(noexcept(arithmetic + right), "addition follows the derived operator+=");
+    static_assert(noexcept(arithmetic - right), "subtraction follows the derived operator-=");
+    static_assert(noexcept(arithmetic * right), "multiplication follows the derived operator*=");
+    static_assert(!noexcept(arithmetic / right), "division must remain potentially throwing");
+    static_assert(!noexcept(arithmetic % right), "modulo follows the throwing derived operator%=");
+    integer64 mutable_value(6);
+    iarithmetic<integer64>& modifiable = mutable_value;
+    static_assert(noexcept(modifiable += right), "compound addition preserves the derived noexcept contract");
+    static_assert(noexcept(modifiable -= right), "compound subtraction preserves the derived noexcept contract");
+    static_assert(noexcept(modifiable *= right), "compound multiplication preserves the derived noexcept contract");
+    static_assert(noexcept(modifiable++), "postfix increment follows the derived operator++");
+    static_assert(noexcept(modifiable--), "postfix decrement follows the derived operator--");
+    EXPECT_EQ((arithmetic + right).value(), 9);
+    EXPECT_EQ((arithmetic % right).value(), 0);
+    modifiable += right;
+    EXPECT_EQ(mutable_value.value(), 9);
+    const uinteger64 mask(0xF0);
+    const uinteger64 other(0x3C);
+    const ibinary<uinteger64>& bits = mask;
+    static_assert(noexcept(bits & other), "bitwise and follows the derived operator&=");
+    static_assert(noexcept(bits | other), "bitwise or follows the derived operator|=");
+    static_assert(noexcept(bits ^ other), "bitwise xor follows the derived operator^=");
+    static_assert(noexcept(~bits), "bitwise not follows the derived operator~");
+    uinteger64 mutable_bits(0xF0);
+    ibinary<uinteger64>& writable_bits = mutable_bits;
+    static_assert(noexcept(writable_bits &= other), "compound and preserves the derived noexcept contract");
+    static_assert(noexcept(writable_bits |= other), "compound or preserves the derived noexcept contract");
+    static_assert(noexcept(writable_bits ^= other), "compound xor preserves the derived noexcept contract");
+    EXPECT_EQ((bits & other).value(), 0x30u);
+    EXPECT_EQ((bits | other).value(), 0xFCu);
+    EXPECT_EQ((bits ^ other).value(), 0xCCu);
+    writable_bits &= other;
+    EXPECT_EQ(mutable_bits.value(), 0x30u);
+}
